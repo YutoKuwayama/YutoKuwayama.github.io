@@ -7,6 +7,13 @@
 \moderncvcolor{orange} % CV color - options include: 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
 \moderncvstyle{casual} % CV theme - options include: 'casual' (default), 'classic', 'oldstyle' and 'banking'
 
+% casual スタイルは名前の色を color2 から複製する（moderncvstylecasual.sty:60-63）。
+% orange スキームの color2 は darkgrey なので，そのままだと姓まで灰色になり
+% 以前の黒い見出し名に比べて細く薄く見える。元の配色に戻す。
+\colorlet{lastnamecolor}{black}
+\colorlet{firstnamecolor}{black!50}
+\colorlet{headrulecolor}{black!50}
+
 \usepackage{lipsum} % Used for inserting dummy 'Lorem ipsum' text into the template
 
 % フッター（所属・住所・連絡先の4行）は 81.6pt の高さを必要とする。
