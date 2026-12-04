@@ -5,13 +5,10 @@
 
 \usepackage{lipsum} % Used for inserting dummy 'Lorem ipsum' text into the template
 
-% geometry で本文領域を広げると，moderncv がページ下部のフッター
-% （所属・住所・連絡先）のために確保している余白を奪ってしまい，
-% 本文とフッターが重なって項目が消える。
-% moderncv 本来のページ設計に任せる。
-% 余白を詰めたい場合は includefoot を付けて
-%   \usepackage[scale=0.8,includefoot]{geometry}
-% とするか，scale を 0.75 程度まで下げて様子を見ること。
+% フッター（所属・住所・連絡先の4行）は 81.6pt の高さを必要とする。
+% footskip を確保しないと本文の上に重なる（fancyhdr が警告を出す）。
+% includefoot でフッターを本文領域の内側に含め，その分だけ本文を短くする。
+\usepackage[scale=0.8,includefoot,footskip=85pt]{geometry}
 \usepackage{amsmath, amssymb}
 % fontawesome5 は読み込まないこと。
 % moderncv 2.6.1 は moderncviconsawesome.sty 経由で fontawesome6 を読み込む。
@@ -36,7 +33,9 @@
 % \phone{(000) 111 1112}
 % \fax{(000) 111 1113}
 \email{kuwayama@astro-osaka.jp}
-\homepage{yutokuwayama.com}{yutokuwayama.com}
+% moderncv 2.6.1 の \homepage は引数が1つ。2つ渡すと余りが本文として
+% 組まれ，プリアンブル途中で文書が始まってしまう。
+\homepage{yutokuwayama.com}
 \extrainfo{\faGithub\ \url{https://github.com/yutokuwayama} \quad 
 \faOrcid \ \href{https://orcid.org/0009-0005-1273-0742}{0009-0005-1273-0742}}
 % \homepage{staff.org.edu/~jsmith}{staff.org.edu/$\sim$jsmith} % The first argument is the url for the clickable link, the second argument is the url displayed in the template - this allows special characters to be displayed such as the tilde in this example
