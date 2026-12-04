@@ -1,7 +1,11 @@
 \documentclass[11pt,a4paper,sans]{moderncv} % Font sizes: 10, 11, or 12; paper sizes: a4paper, letterpaper, a5paper, legalpaper, executivepaper or landscape; font families: sans or roman
 
-\moderncvstyle{casual} % CV theme - options include: 'casual' (default), 'classic', 'oldstyle' and 'banking'
+% 色はスタイルより先に指定すること。moderncv 2.6.1 のスタイルファイルは
+% 読み込み時に \colorlet{sectioncolor}{color1} で色を「複製」するため，
+% 順序が逆だとクラス既定の color1（黒）が固定され，あとから
+% \moderncvcolor を呼んでも見出しや罫線は黒のままになる。
 \moderncvcolor{orange} % CV color - options include: 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+\moderncvstyle{casual} % CV theme - options include: 'casual' (default), 'classic', 'oldstyle' and 'banking'
 
 \usepackage{lipsum} % Used for inserting dummy 'Lorem ipsum' text into the template
 
