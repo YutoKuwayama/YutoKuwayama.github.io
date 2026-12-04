@@ -5,7 +5,13 @@
 
 \usepackage{lipsum} % Used for inserting dummy 'Lorem ipsum' text into the template
 
-\usepackage[scale=0.8]{geometry} % Reduce document margins
+% geometry で本文領域を広げると，moderncv がページ下部のフッター
+% （所属・住所・連絡先）のために確保している余白を奪ってしまい，
+% 本文とフッターが重なって項目が消える。
+% moderncv 本来のページ設計に任せる。
+% 余白を詰めたい場合は includefoot を付けて
+%   \usepackage[scale=0.8,includefoot]{geometry}
+% とするか，scale を 0.75 程度まで下げて様子を見ること。
 \usepackage{amsmath, amssymb}
 % fontawesome5 は読み込まないこと。
 % moderncv 2.6.1 は moderncviconsawesome.sty 経由で fontawesome6 を読み込む。
