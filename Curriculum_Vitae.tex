@@ -7,7 +7,13 @@
 
 \usepackage[scale=0.8]{geometry} % Reduce document margins
 \usepackage{amsmath, amssymb}
-\usepackage{fontawesome5}
+% moderncv が fontawesome5 を読み込むことがあり，ここで重ねて読み込むと
+% fontawesome5-mapping.def が二重に展開されて
+% 「Control sequence ... already defined」が大量に出る。
+% アイコンがまだ未定義のときだけ読み込む。
+\makeatletter
+\@ifundefined{faGithub}{\usepackage{fontawesome5}}{}
+\makeatother
 \usepackage{CJK}
 %\setlength{\hintscolumnwidth}{3cm} % Uncomment to change the width of the dates column
 %\setlength{\makecvtitlenamewidth}{10cm} % For the 'classic' style, uncomment to adjust the width of the space allocated to your name
