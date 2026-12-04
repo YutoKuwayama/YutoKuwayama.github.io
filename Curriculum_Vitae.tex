@@ -7,13 +7,11 @@
 
 \usepackage[scale=0.8]{geometry} % Reduce document margins
 \usepackage{amsmath, amssymb}
-% moderncv が fontawesome5 を読み込むことがあり，ここで重ねて読み込むと
-% fontawesome5-mapping.def が二重に展開されて
-% 「Control sequence ... already defined」が大量に出る。
-% アイコンがまだ未定義のときだけ読み込む。
-\makeatletter
-\@ifundefined{faGithub}{\usepackage{fontawesome5}}{}
-\makeatother
+% fontawesome5 は読み込まないこと。
+% moderncv 2.6.1 は moderncviconsawesome.sty 経由で fontawesome6 を読み込む。
+% 5 と 6 は内部の名前空間（\faGithub, \l_fontawesome_style_str など）が
+% 同一のため共存できず，両方読むと「already defined」が大量に出る。
+% \faGithub, \faOrcid は fontawesome6 が提供するのでそのまま使える。
 \usepackage{CJK}
 %\setlength{\hintscolumnwidth}{3cm} % Uncomment to change the width of the dates column
 %\setlength{\makecvtitlenamewidth}{10cm} % For the 'classic' style, uncomment to adjust the width of the space allocated to your name
