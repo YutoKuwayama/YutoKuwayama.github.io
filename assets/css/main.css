@@ -2253,10 +2253,10 @@ input, select, textarea {
 	/* 他ページの文字配置には影響しない。                                  */
 
 	#intro {
-		background: url("images/overlay.png"), url("../../images/expo-wide.jpg");
+		background: url("images/overlay.png"), url("../../images/hero.jpg");
 		background-size: 256px 256px, cover;
 		background-attachment: fixed, fixed;
-		background-position: top left, top center;
+		background-position: top left, center;
 		background-repeat: repeat, no-repeat;
 
 		/* 中央揃え (.main.style1) を打ち消して左カラムにする */
@@ -2301,12 +2301,7 @@ input, select, textarea {
 
 	@media screen and (max-width: 980px) {
 
-		/* 画面が縦長になり横方向が切り取られるので、               */
-		/* 被写体を少し右に寄せて左カラムの文字と離す               */
-		#intro {
-			background-position: top left, 15% top;
-		}
-
+		/* 背景の横位置は下の aspect-ratio の規則が受け持つ。 */
 		#intro > .content {
 			max-width: 52%;
 			margin-left: 2.5em;
@@ -2314,13 +2309,11 @@ input, select, textarea {
 
 	}
 
-	/* スマートフォン：横幅が足りないので文字は全幅に戻し、               */
-	/* 画像は被写体が画面に入る位置まで横にずらす。                        */
+	/* スマートフォン：横幅が足りないので文字は全幅に戻し，画面下に寄せる。 */
+	/* 背景の横位置は上の aspect-ratio の規則が受け持つ。                   */
 	@media screen and (max-width: 736px) {
 
 		#intro {
-			background-image: url("images/overlay.png"), url("../../images/expo-wide-small.jpg");
-			background-position: top left, 48% top;
 
 			-moz-justify-content: center;
 			-webkit-justify-content: center;
@@ -2358,6 +2351,18 @@ input, select, textarea {
 		#intro > .content p {
 			font-size: 0.72em;
 			line-height: 1.65;
+		}
+
+	}
+
+	/* 画面が 3:2 より縦長になると，cover によって画像の左右が大きく
+	   切り取られる。光っている部分は画像の横 72% 付近にあるので，
+	   縦長のときは背景を右に寄せて画面内に収める。スマートフォンの
+	   縦持ちからタブレットの縦持ちまでこの1本でまかなう。 */
+	@media (max-aspect-ratio: 3/2) {
+
+		#intro {
+			background-position: top left, 88% center;
 		}
 
 	}
