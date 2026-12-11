@@ -2273,13 +2273,24 @@ input, select, textarea {
 			margin: 0 0 0 4.5em;
 		}
 
-			/* 見出し・本文・ボタンを同じ左端に揃える */
+			/* 見出しと本文は左カラムの左端に揃える */
 			#intro > .content header,
 			#intro > .content h2,
-			#intro > .content p,
-			#intro > .content footer {
+			#intro > .content p {
 				text-align: left;
 			}
+
+		/* 下向きボタンは本文が左カラムでも画面の幅に対して中央に置く。
+		   .content は transform を持ち絶対配置の基準になってしまうので，
+		   HTML 側でカラムの外（#intro 直下）に出してある。 */
+		#intro > .intro-more {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 2em;
+			margin: 0;
+			text-align: center;
+		}
 
 			#intro > .content p {
 				font-size: 0.85em;
@@ -2325,7 +2336,8 @@ input, select, textarea {
 			-ms-align-items: flex-end;
 			align-items: flex-end;
 
-			padding-bottom: 3em;
+			/* 下端のボタン（5em）とその余白のぶんを空ける */
+			padding-bottom: 9em;
 		}
 
 			#intro > .content {
